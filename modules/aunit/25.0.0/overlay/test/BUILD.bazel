@@ -1,0 +1,35 @@
+load("@rules_ada//ada:defs.bzl", "ada_binary", "ada_test")
+
+# `aunit_tests.gpr`: the library's own test suite, run through the harness.
+ada_binary(
+    name = "aunit_harness",
+    srcs = glob(["src/*.ad*"]),
+    copts = [
+        "-g",
+        "-gnatQ",
+        "-O1",
+        "-gnatf",
+        "-gnato",
+        "-gnatwa.Xe",
+        "-gnaty",
+    ],
+    main = "src/aunit_harness.adb",
+    deps = ["@aunit"],
+)
+
+# The `test` target of `test/Makefile`: the summary lines of the harness
+# output have to match `expected.out`.
+ada_test(
+    name = "aunit_harness_test",
+    size = "small",
+    srcs = ["aunit_harness_test.adb"],
+    args = [
+        "$(rlocationpath :aunit_harness)",
+        "$(rlocationpath expected.out)",
+    ],
+    data = [
+        "expected.out",
+        ":aunit_harness",
+    ],
+    deps = ["@rules_ada//ada/runfiles"],
+)

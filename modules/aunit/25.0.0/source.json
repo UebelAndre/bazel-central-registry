@@ -1,0 +1,13 @@
+{
+    "url": "https://github.com/AdaCore/aunit/archive/refs/tags/v25.0.0.tar.gz",
+    "strip_prefix": "aunit-25.0.0",
+    "integrity": "sha256-ZGiRRVbJVQTprtHdgaH8mWnlZBa9O7Jd07rjkF8103k=",
+    "overlay": {
+        ".bazelignore": "sha256-8sobtsfpB9Btr+Roflefznazfk6Tt2BQItpS5szCb9I=",
+        "BUILD.bazel": "sha256-v5igk2zVC4xk24xGyxA/5RZPPSAWp/fj1qUTUXvPKFg=",
+        "MODULE.bazel": "sha256-JRjKVfSnQH26YoUbD5ipFei9PgdOX5sTHdvco6QT9Rk=",
+        "test/BUILD.bazel": "sha256-cCGhmveZQ8wRHJsQMMm+bq+z4mkcg0kUHcjzhimo37w=",
+        "test/MODULE.bazel": "sha256-0c2jByilNWtA77sFa0WIZEhhQljbIH8+pVYs8U9BfDI=",
+        "test/aunit_harness_test.adb": "sha256-1TMczVtfA0HTD39CdczAB3LxfXPPRUg6udO+43xseiQ="
+    }
+}

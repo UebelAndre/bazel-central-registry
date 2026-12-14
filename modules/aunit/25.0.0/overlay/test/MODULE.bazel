@@ -1,0 +1,11 @@
+"""Tests of the `aunit` module, run against it as an external dependency."""
+
+module(name = "aunit_tests")
+
+bazel_dep(name = "aunit")
+local_path_override(
+    module_name = "aunit",
+    path = "..",
+)
+
+bazel_dep(name = "rules_ada", version = "0.4.1")

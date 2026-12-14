@@ -1,0 +1,11 @@
+"""https://github.com/AdaCore/aunit"""
+
+module(
+    name = "aunit",
+    version = "25.0.0",
+    bazel_compatibility = [">=7.4.0"],
+)
+
+bazel_dep(name = "bazel_skylib", version = "1.9.0")
+bazel_dep(name = "package_metadata", version = "0.0.15")
+bazel_dep(name = "rules_ada", version = "0.4.1")

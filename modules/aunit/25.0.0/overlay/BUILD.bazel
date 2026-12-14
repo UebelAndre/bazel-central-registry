@@ -1,0 +1,76 @@
+load("@bazel_skylib//lib:paths.bzl", "paths")
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@package_metadata//licenses/rules:license.bzl", "license")
+load("@package_metadata//purl:purl.bzl", "purl")
+load("@package_metadata//rules:package_metadata.bzl", "package_metadata")
+load("@rules_ada//ada:defs.bzl", "ada_library")
+
+package(default_package_metadata = [":package_metadata"])
+
+# GPL-3.0-or-later with the GCC Runtime Library Exception 3.1 (`COPYING.RUNTIME`),
+# as every source file's header says.
+license(
+    name = "license",
+    kind = "@package_metadata//licenses/spdx:GPL-3.0-with-GCC-exception",
+    text = "COPYING3",
+    visibility = ["//visibility:public"],
+)
+
+package_metadata(
+    name = "package_metadata",
+    attributes = [":license"],
+    purl = purl.bazel(
+        module_name(),
+        module_version(),
+    ),
+    visibility = ["//visibility:public"],
+)
+
+exports_files([
+    "COPYING.RUNTIME",
+    "COPYING3",
+])
+
+# `lib/gnat/aunit.gpr` with `AUNIT_RUNTIME=full`, the only runtime the
+# `rules_ada` GNAT toolchains ship: `lib/gnat/aunit_shared.gpr` picks one
+# directory per axis (exceptions, calendar, memory, file IO) for it.
+_SRCS = glob([
+    "include/aunit/containers/*.ad*",
+    "include/aunit/framework/*.ad*",
+    "include/aunit/framework/calendar/*.ad*",
+    "include/aunit/framework/fileio/*.ad*",
+    "include/aunit/framework/fullexception/*.ad*",
+    "include/aunit/framework/nativememory/*.ad*",
+    "include/aunit/reporters/*.ad*",
+])
+
+# Consumers instantiating the generics need the bodies, and `rules_ada` only
+# puts directories holding a spec on their search path. `nativememory` and
+# `fullexception` hold bodies alone, so the sources are gathered in one
+# directory.
+[
+    copy_file(
+        name = "_" + paths.basename(src),
+        src = src,
+        out = "aunit/" + paths.basename(src),
+    )
+    for src in _SRCS
+]
+
+ada_library(
+    name = "aunit",
+    srcs = ["aunit/" + paths.basename(src) for src in _SRCS],
+    # The `Install` mode switches of `lib/gnat/aunit.gpr`, with `-gnatws` in
+    # place of `-gnatwa.X` so consumers do not see the library's warnings.
+    copts = [
+        "-O2",
+        "-gnatp",
+        "-gnatn",
+        "-gnatws",
+        "-fno-strict-aliasing",
+    ],
+    # `AUnit.Run.Test_Runner`, `AUnit.Test_Caller` and
+    # `Ada_Containers.AUnit_Lists` are generics consumers instantiate.
+    exports_bodies = True,
+    visibility = ["//visibility:public"],
+)

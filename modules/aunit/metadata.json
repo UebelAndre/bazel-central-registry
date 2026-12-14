@@ -1,0 +1,17 @@
+{
+    "homepage": "https://github.com/AdaCore/aunit",
+    "maintainers": [
+        {
+            "github": "colliderwriter",
+            "github_user_id": 6486668,
+            "name": "colliderwriter"
+        }
+    ],
+    "repository": [
+        "github:AdaCore/aunit"
+    ],
+    "versions": [
+        "25.0.0"
+    ],
+    "yanked_versions": {}
+}
